@@ -1,5 +1,7 @@
 GeoLang is an open-source geospatial platform: a versioned geodatabase, tile and analysis services, a map viewer, and an AI agent that turns natural-language questions into calls to geospatial tools.
-It is licensed under AGPL-3.0 and runs self-hosted from published container images.
+GeoLang runs self-hosted from published container images. Most components use
+AGPL-3.0-or-later. The repository licenses cover exceptions including
+Projicio and geotiff-reader.
 
 ## Repositories
 
