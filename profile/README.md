@@ -1,7 +1,10 @@
 GeoLang is an open-source geospatial platform: a versioned geodatabase, tile and analysis services, a map viewer, and an AI agent that turns natural-language questions into calls to geospatial tools.
-GeoLang runs self-hosted from published container images. Most components use
-AGPL-3.0-or-later. The repository licenses cover exceptions including
-Projicio and geotiff-reader.
+Start with the [self-hosted preview bundle](https://github.com/GeoLang/viewtopia/releases).
+The archive's README and Compose files describe the versions and services in
+that release. Chat uses a model provider or a local model you configure. See
+[ViewTopia](https://github.com/GeoLang/viewtopia) for source builds and current
+feature status. Most components use AGPL-3.0-or-later. See each repository for
+its license and third-party notices.
 
 ## Repositories
 
@@ -17,7 +20,7 @@ Projicio and geotiff-reader.
 - [Fluvius](https://github.com/GeoLang/fluvius): real-time geospatial stream processing
 - [Geoplumb](https://github.com/GeoLang/geoplumb): windowed raster, vector and point cloud compute and tiles
 - [Agora](https://github.com/GeoLang/agora): live map collaboration
-- [Verne](https://github.com/GeoLang/verne): migration from ArcGIS, KML and file geodatabases
+- [Verne](https://github.com/GeoLang/verne): KML/KMZ inventory and supported feature extraction from ArcGIS services and file geodatabases
 - [Projicio](https://github.com/GeoLang/projicio): CRS transforms
 - [Jung](https://github.com/GeoLang/jung): cartographic rendering and symbology
 - [GeoGit](https://github.com/GeoLang/geogit): versioned geodata
