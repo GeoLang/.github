@@ -28,19 +28,11 @@ jobs:
       matrix:
         include:
           - target: x86_64-unknown-linux-gnu
-            os: ubuntu-latest
             use_cross: false
           - target: aarch64-unknown-linux-gnu
-            os: ubuntu-latest
             use_cross: true
-          - target: x86_64-apple-darwin
-            os: macos-latest
-            use_cross: false
-          - target: aarch64-apple-darwin
-            os: macos-latest
-            use_cross: false
-    runs-on: ${{ matrix.os }}
-    steps:
+    runs-on: ubuntu-latest
+    steps: &build_steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
@@ -62,10 +54,16 @@ jobs:
           cd target/${{ matrix.target }}/release
           tar czf ../../../${{ inputs.archive_name }}-${{ matrix.target }}.tar.gz ${{ inputs.archive_files }}
       - name: Upload artifact
+        if: runner.os == 'Linux'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ inputs.archive_name }}-${{ matrix.target }}
           path: ${{ inputs.archive_name }}-${{ matrix.target }}.tar.gz
+      - name: Add to the GitHub Release
+        if: runner.os == 'macOS'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" ${{ inputs.archive_name }}-${{ matrix.target }}.tar.gz --clobber
 
   release:
     needs: build
@@ -82,3 +80,17 @@ jobs:
         with:
           files: "*.tar.gz"
           generate_release_notes: true
+
+  # github can leave macos jobs without a runner for hours
+  macos:
+    needs: release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-apple-darwin
+            use_cross: false
+          - target: aarch64-apple-darwin
+            use_cross: false
+    runs-on: macos-latest
+    steps: *build_steps
