@@ -1,4 +1,5 @@
-GeoLang is an open-source geospatial platform: a versioned geodatabase, tile and analysis services, a map viewer, and an AI agent that turns natural-language questions into calls to geospatial tools.
+GeoLang is an open-source geospatial operating system: one platform to store, process, map and share spatial data on your own servers. It includes a versioned geodatabase, tile and analysis services, a map viewer with live collaboration, and an AI agent that calls geospatial tools.
+
 Start with the [self-hosted preview bundle](https://github.com/GeoLang/viewtopia/releases).
 The archive's README and Compose files describe the versions and services in
 that release. Chat uses a model provider or a local model you configure. See
