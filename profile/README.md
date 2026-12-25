@@ -9,7 +9,7 @@ its license and third-party notices.
 
 ## Repositories
 
-- [TileTopia](https://github.com/GeoLang/tiletopia): 3D Tiles, terrain and vector tiles
+- [TileTopia](https://github.com/GeoLang/tiletopia): 3D Tiles, terrain and vector tiles, with a [Cesium ion compatible API](https://geolang.github.io/tiletopia/#comparison)
 - [ViewTopia](https://github.com/GeoLang/viewtopia): unified viewer and agent
 - [Ptolemy](https://github.com/GeoLang/ptolemy): enterprise geodatabase
 - [Itinera](https://github.com/GeoLang/itinera): routing and network analysis
